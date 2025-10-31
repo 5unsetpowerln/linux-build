@@ -4,6 +4,7 @@ COMMIT="v6.1.44"
 KCHECKSEC="kchecksec.txt"
 OPTION_JSON="kchecksec.json"
 LINUX="linux-stable"
+LLVM_VERSION=18
 
 
 cd ${LINUX}
@@ -14,5 +15,5 @@ python kchecksec2json.py ${KCHECKSEC} > ${OPTION_JSON}
 python json2option.py ${LINUX} ${OPTION_JSON}
 
 cd ${LINUX}
-make olddefconfig
-vng --build --skip-config --force
+LLVM=1 LLVM_PREFIX=/usr/lib/llvm${LLVM_VERSION}/bin/ make olddefconfig
+LLVM=1 LLVM_PREFIX=/usr/lib/llvm${LLVM_VERSION}/bin/ vng --build --skip-config
